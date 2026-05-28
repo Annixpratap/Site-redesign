@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Coffee Co. | Small Sips, Big Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #001aff;
+      --gold: #f4a900;
+      --cream: #fff8ed;
+      --warm: #f7ead7;
+      --paper: #ffffff;
+      --latte: #ead5b7;
+      --mocha: #6a4528;
+      --ink: #1d1b17;
+      --muted: #766959;
+      --line: rgba(106, 69, 40, .16);
+      --shadow: 0 22px 55px rgba(86, 57, 31, .12);
+      --soft-shadow: 0 14px 34px rgba(86, 57, 31, .09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", "Jost", Arial, sans-serif;
+      text-align: center;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: .01em;
+      text-align: center;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 42px;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      min-height: 78px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 22px;
+      padding: 14px clamp(18px, 4vw, 64px);
+      background: rgba(255, 248, 237, .78);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(18px);
+      transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 248, 237, .96);
+      border-bottom-color: var(--line);
+      box-shadow: 0 10px 30px rgba(55, 36, 17, .08);
+    }
+
+    .brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blue);
+      font-weight: 900;
+      line-height: .9;
+      text-align: left;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .brand span:last-child {
+      display: block;
+      max-width: 76px;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(18px, 3vw, 34px);
+      color: var(--mocha);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn,
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .62);
+      color: var(--blue);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .icon-btn:hover,
+    .hamburger:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 20px 54px;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(180deg, rgba(255,248,237,.9), rgba(255,248,237,.96)),
+        url("https://mycoffeeco.com/cdn/shop/files/MCC_home_banner.png?v=1777890092&width=2400") center / cover no-repeat;
+    }
+
+    .hero-inner {
+      width: min(1060px, 100%);
+      margin: 0 auto;
+      display: grid;
+      justify-items: center;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--blue);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 13px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      text-align: center;
+      color: var(--mocha);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 900px;
+      font-size: clamp(54px, 8vw, 118px);
+    }
+
+    h2 {
+      max-width: 760px;
+      margin-inline: auto;
+      font-size: clamp(36px, 5vw, 70px);
+    }
+
+    h3 {
+      font-size: clamp(25px, 3vw, 36px);
+    }
+
+    p {
+      max-width: 700px;
+      margin-inline: auto;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hero p {
+      font-size: clamp(18px, 2vw, 23px);
+      color: #4f4031;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--blue);
+      border-radius: 999px;
+      padding: 12px 24px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #0714bd;
+      box-shadow: 0 14px 28px rgba(0, 26, 255, .18);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--blue);
+    }
+
+    .btn.secondary:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn.flash {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--blue);
+    }
+
+    .stats {
+      width: min(920px, 100%);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .stat {
+      color: var(--mocha);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    section {
+      padding: clamp(72px, 9vw, 126px) clamp(18px, 5vw, 72px);
+    }
+
+    .container {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      margin-bottom: clamp(34px, 5vw, 58px);
+    }
+
+    .quick-links {
+      padding-block: 34px;
+      background: var(--paper);
+      border-block: 1px solid var(--line);
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      min-width: 180px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--mocha);
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(100, 68, 35, .06);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 26, 255, .4);
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-card,
+    .type-card,
+    .equipment-card,
+    .feature-card,
+    .review-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(101, 70, 42, .06);
+    }
+
+    .product-card,
+    .equipment-card,
+    .review-card {
+      padding: 18px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .product-card:hover,
+    .equipment-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-image,
+    .equipment-image,
+    .type-image {
+      height: 286px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(244,169,0,.24), transparent 34%),
+        linear-gradient(135deg, #fffaf0, #ead5b7);
+      margin-bottom: 20px;
+    }
+
+    .product-image img,
+    .equipment-image img,
+    .type-image img {
+      width: 78%;
+      height: 86%;
+      object-fit: contain;
+      margin: auto;
+      filter: drop-shadow(0 22px 22px rgba(77, 50, 25, .16));
+    }
+
+    .product-card h3,
+    .equipment-card h3,
+    .type-card h3,
+    .feature-card h3 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .price {
+      margin: 14px auto 18px;
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .daily {
+      background: linear-gradient(180deg, var(--paper), var(--cream));
+    }
+
+    .type-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .type-card {
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .type-image {
+      height: 360px;
+      margin-bottom: 22px;
+    }
+
+    .equipment-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .equipment-image {
+      height: 210px;
+    }
+
+    .features {
+      background: var(--paper);
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .feature-card {
+      padding: 30px 22px;
+    }
+
+    .arrow-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--blue);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .reviews {
+      background: linear-gradient(180deg, var(--cream), #fffaf2);
+    }
+
+    .review-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .review-card {
+      display: grid;
+      gap: 14px;
+      padding: 28px 22px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 20px;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .review-card strong {
+      color: var(--mocha);
+      text-align: center;
+    }
+
+    .mood {
+      padding-inline: 0;
+    }
+
+    .banner {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: clamp(52px, 8vw, 88px) 24px;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255,248,237,.95), rgba(255,248,237,.78)),
+        url("https://mycoffeeco.com/cdn/shop/files/2_34959c90-c547-4651-94ab-4ac68d3381ba.jpg?v=1778648253&width=2000") center / cover no-repeat;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .banner h2 {
+      color: var(--blue);
+    }
+
+    .newsletter {
+      background: var(--paper);
+    }
+
+    .signup {
+      width: min(620px, 100%);
+      margin: 26px auto 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--cream);
+    }
+
+    .signup input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      padding: 12px 18px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    footer {
+      padding: 60px 20px 30px;
+      background: #fff7e8;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .footer-grid {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      justify-self: center;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .footer-col {
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .footer-col h3 {
+      font-size: 24px;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--blue);
+    }
+
+    .copyright {
+      max-width: 100%;
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .72s ease, transform .72s ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .navbar {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .hamburger {
+        display: inline-grid;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 120px;
+        left: 18px;
+        right: 18px;
+        display: grid;
+        gap: 8px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 248, 237, .98);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity .22s ease, transform .22s ease;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .brand {
+        justify-self: center;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .products,
+      .equipment-grid,
+      .feature-grid,
+      .review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 8px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        height: 38px;
+        font-size: 14px;
+      }
+
+      .navbar {
+        top: 38px;
+        min-height: 72px;
+        padding-inline: 14px;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand span:last-child {
+        font-size: 12px;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-links {
+        top: 110px;
+      }
+
+      .hero {
+        padding-top: 132px;
+      }
+
+      .btn-row,
+      .signup {
+        flex-direction: column;
+      }
+
+      .btn,
+      .signup .btn {
+        width: 100%;
+      }
+
+      .products,
+      .type-grid,
+      .equipment-grid,
+      .feature-grid,
+      .review-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image,
+      .type-image {
+        height: 250px;
+      }
+
+      .equipment-image {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">Free shipping above &#8377;599</div>
+
+  <header class="navbar" id="navbar">
+    <a class="brand" href="#" aria-label="My Coffee Co. home">
+      <span class="brand-mark">M</span>
+      <span>My Coffee Co.</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+      <a href="#shop">Shop</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#reviews">Experiences</a>
+      <a href="#blends">Bean &amp; Beyond</a>
+      <a href="#about">About Us</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="hamburger" id="menuButton" aria-label="Open menu" aria-expanded="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="icon-btn" href="#" aria-label="Login">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+      <a class="icon-btn" href="#" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l-1 13H7L6 8ZM9 8a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal" id="home">
+      <div class="hero-inner">
+        <span class="eyebrow">Fresh Indian Specialty Coffee</span>
+        <h1>Small Sips, Big Moments</h1>
+        <p>Freshly roasted beans, effortless daily brews, and elegant coffee essentials made for modern Indian homes.</p>
+        <div class="btn-row">
+          <a class="btn action-btn" href="#shop">Shop Now</a>
+          <a class="btn secondary" href="#blends">Explore Blends</a>
+        </div>
+        <div class="stats">
+          <div class="stat">4.8&#9733;</div>
+          <div class="stat">500+ Reviews</div>
+          <div class="stat">Freshly Roasted</div>
+          <div class="stat">48hr Dispatch</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-links reveal" aria-label="Category quick links">
+      <div class="container pill-row">
+        <a class="pill reveal" href="#shop" style="--delay: 0ms">&#9749; Coffee Beans</a>
+        <a class="pill reveal" href="#daily" style="--delay: 80ms">&#9674; Drip Bags</a>
+        <a class="pill reveal" href="#daily" style="--delay: 160ms">&#9889; Instant Coffee</a>
+        <a class="pill reveal" href="#equipment" style="--delay: 240ms">&#9965; Equipment</a>
+        <a class="pill reveal" href="#reviews" style="--delay: 320ms">&#10022; Coffee Culture</a>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Beans Bestsellers</span>
+          <h2>Brew Better Every Day</h2>
+          <p>Balanced, soulful roasts with clarity, comfort, and a little everyday magic in every cup.</p>
+        </div>
+
+        <div class="grid products">
+          <article class="product-card reveal" style="--delay: 0ms">
+            <div class="product-image"><img src="https://mycoffeeco.com/cdn/shop/files/Amber_Blend_Coffee_beans_ca1a18d5-814e-4f7f-ae22-aca710d0d5e6.png?v=1779351902&width=600" alt="Amber Blend coffee beans"></div>
+            <h3>Amber Blend</h3>
+            <p>Arabica grace meets Robusta strength with chocolate, nutty warmth, and rich body.</p>
+            <div class="price">&#8377;285</div>
+            <div class="btn-row">
+              <button class="btn action-btn">Shop Now</button>
+              <a class="btn secondary" href="#">Know More</a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 120ms">
+            <div class="product-image"><img src="https://mycoffeeco.com/cdn/shop/files/WashedValleyproductimg.png?v=1758435620&width=600" alt="Washed Valley coffee beans"></div>
+            <h3>Washed Valley</h3>
+            <p>Pure Arabica polished by a tender wash, bright with fruit and softened by cocoa.</p>
+            <div class="price">&#8377;375</div>
+            <div class="btn-row">
+              <button class="btn action-btn">Shop Now</button>
+              <a class="btn secondary" href="#">Know More</a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 240ms">
+            <div class="product-image"><img src="https://mycoffeeco.com/cdn/shop/files/harmonyharvestimg.png?v=1758435735&width=600" alt="Harmony Harvest coffee beans"></div>
+            <h3>Harmony Harvest</h3>
+            <p>A versatile pure Arabica with orange blossom, lemon peel, jasmine, and raw sugar.</p>
+            <div class="price">&#8377;335</div>
+            <div class="btn-row">
+              <button class="btn action-btn">Shop Now</button>
+              <a class="btn secondary" href="#">Know More</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="daily" id="daily">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Everyday Coffee</span>
+          <h2>Great Coffee For Every Day</h2>
+          <p>For rushed mornings, late meetings, slow weekends, and every little pause between them.</p>
+        </div>
+        <div class="grid type-grid">
+          <article class="type-card reveal" style="--delay: 0ms">
+            <div class="type-image"><img src="https://mycoffeeco.com/cdn/shop/files/mcc_instant_coffee_3_1.png?v=1778667001&width=800" alt="Instant Coffee pack"></div>
+            <h3>Instant Coffee</h3>
+            <p>Fresh brew. Zero effort. A smooth cup whenever the day asks for it.</p>
+            <div class="price">&#8377;265</div>
+            <button class="btn action-btn">Shop Now</button>
+          </article>
+          <article class="type-card reveal" style="--delay: 140ms">
+            <div class="type-image"><img src="https://mycoffeeco.com/cdn/shop/files/mcc_drip_coffee_3_1.png?v=1779350409&width=800" alt="Drip Bag coffee"></div>
+            <h3>Drip Bag</h3>
+            <p>Single-serve pour-over style coffee for easy brewing anywhere.</p>
+            <div class="price">&#8377;500</div>
+            <button class="btn action-btn">Shop Now</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipment">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Brew Like A Barista</span>
+          <h2>Brewing Essentials</h2>
+          <p>Premium tools and accessories designed for effortless home brewing.</p>
+        </div>
+        <div class="grid equipment-grid">
+          <article class="equipment-card reveal" style="--delay: 0ms">
+            <div class="equipment-image"><img src="https://mycoffeeco.com/cdn/shop/files/mcc_equipment_-_1.png?v=1778659841&width=600" alt="Cold Brew Maker"></div>
+            <h3>Cold Brew Maker</h3>
+            <button class="btn action-btn">Buy Now</button>
+          </article>
+          <article class="equipment-card reveal" style="--delay: 100ms">
+            <div class="equipment-image"><img src="https://mycoffeeco.com/cdn/shop/files/mcc_equipment_-_2.png?v=1778659841&width=600" alt="Moka Pot"></div>
+            <h3>Moka Pot</h3>
+            <button class="btn action-btn">Buy Now</button>
+          </article>
+          <article class="equipment-card reveal" style="--delay: 200ms">
+            <div class="equipment-image"><img src="https://mycoffeeco.com/cdn/shop/files/mcc_equipment_-_3.png?v=1778659840&width=600" alt="French Press"></div>
+            <h3>French Press</h3>
+            <button class="btn action-btn">Buy Now</button>
+          </article>
+          <article class="equipment-card reveal" style="--delay: 300ms">
+            <div class="equipment-image"><img src="https://mycoffeeco.com/cdn/shop/files/mcc_equipment_-_4.png?v=1778664485&width=1000" alt="Gooseneck Kettle"></div>
+            <h3>Gooseneck Kettle</h3>
+            <button class="btn action-btn">Buy Now</button>
+          </article>
+        </div>
+        <div class="btn-row" style="margin-top: 34px">
+          <a class="btn secondary" href="#">Shop All Equipment</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="blends">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Crafted With Care</span>
+          <h2>Freshly Roasted. Perfectly Crafted.</h2>
+          <p>From whole beans to easy daily cups, each format is made to keep your coffee ritual warm, clean, and consistent.</p>
+        </div>
+        <div class="grid feature-grid">
+          <article class="feature-card reveal" style="--delay: 0ms">
+            <h3>Coffee Beans</h3>
+            <p>Fresh roasted beans with soulful, transformative essence.</p>
+            <a class="arrow-link" href="#">Explore Beans &#8594;</a>
+          </article>
+          <article class="feature-card reveal" style="--delay: 100ms">
+            <h3>Instant Coffee</h3>
+            <p>Quick, comforting coffee for busy mornings and gentle pauses.</p>
+            <a class="arrow-link" href="#">Explore Instant &#8594;</a>
+          </article>
+          <article class="feature-card reveal" style="--delay: 200ms">
+            <h3>Drip Bag</h3>
+            <p>Easy single-serve brewing with a cafe-style pour-over feel.</p>
+            <a class="arrow-link" href="#">Explore Drip Bags &#8594;</a>
+          </article>
+          <article class="feature-card reveal" style="--delay: 300ms">
+            <h3>Equipment</h3>
+            <p>Thoughtful tools for a smoother, better home coffee ritual.</p>
+            <a class="arrow-link" href="#">Explore Tools &#8594;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Customer Testimonials</span>
+          <h2>What Our Customers Say</h2>
+          <p>Real words from people who made My Coffee Co. part of their everyday ritual.</p>
+        </div>
+        <div class="grid review-grid">
+          <article class="review-card reveal" style="--delay: 0ms">
+            <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+            <p>"The smell is incredible as soon as you open the bag, and the taste is really smooth and fresh. It is now the only coffee beans I use at home."</p>
+            <strong>Riya Madan</strong>
+          </article>
+          <article class="review-card reveal" style="--delay: 120ms">
+            <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+            <p>"I honestly look forward to my first cup every single day. It's the kind of drink that actually makes you want to sit down and enjoy it for a minute before starting your day."</p>
+            <strong>Akshay Thakur</strong>
+          </article>
+          <article class="review-card reveal" style="--delay: 240ms">
+            <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+            <p>"I finally decided to upgrade my setup and I'm so glad I did. Everything equipment is well-made and sturdy. It's easy to use and it has made a huge difference in how my coffee tastes."</p>
+            <strong>Mohit Singh</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mood reveal">
+      <div class="banner">
+        <span class="eyebrow">Coffee Culture</span>
+        <h2>Grab Coffee. Grab Mood.</h2>
+        <p>Every cup holds a tiny surprise. Flip it and find your vibe for the day: joy, calm, magic, or slow.</p>
+        <div class="btn-row" style="margin-top: 24px">
+          <a class="btn action-btn" href="#">Find Perfect Brew For You</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter reveal" id="about">
+      <div class="container">
+        <span class="eyebrow">Stay Fresh</span>
+        <h2>Join Our Newsletter</h2>
+        <p>Get freshly roasted launches, coffee notes, and exclusive offers delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button class="btn action-btn" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#" aria-label="My Coffee Co. home">
+          <span class="brand-mark">M</span>
+          <span>My Coffee Co.</span>
+        </a>
+        <div class="socials">
+          <a class="icon-btn" href="https://www.facebook.com" aria-label="Facebook">f</a>
+          <a class="icon-btn" href="https://www.instagram.com/mycoffeecompany" aria-label="Instagram">i</a>
+          <a class="icon-btn" href="https://www.linkedin.com" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Shop &amp; About</h3>
+        <a href="#shop">Coffee Beans</a>
+        <a href="#equipment">Equipment</a>
+        <a href="#daily">Instant Coffee</a>
+        <a href="#about">About Us</a>
+        <a href="#reviews">Locations</a>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="#">Return &amp; Refund Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Information</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Shipping Policy</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2025 Vedharohar Foods Private Limited</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 18);
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    document.querySelectorAll(".action-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.classList.add("flash");
+        const original = button.textContent;
+        if (/shop|buy|find/i.test(original)) button.textContent = "Added";
+        setTimeout(() => {
+          button.classList.remove("flash");
+          button.textContent = original;
+        }, 850);
+      });
+    });
+
+    document.querySelector(".signup").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector("button");
+      button.classList.add("flash");
+      button.textContent = "Subscribed";
+      setTimeout(() => {
+        button.classList.remove("flash");
+        button.textContent = "Subscribe";
+        event.currentTarget.reset();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
